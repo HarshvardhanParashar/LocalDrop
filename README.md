@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LocalDrop
 
 LocalDrop lets each account transfer files and text between its signed-in devices. Users, sessions, device lists, transfer records, and file bytes are stored in MongoDB. File bytes use GridFS so files larger than MongoDB's 16 MB document limit can be stored.
@@ -47,3 +48,6 @@ History items expire after two hours. Queued deliveries expire after seven days.
 For devices on different networks, deploy this server on a public HTTPS host. Set `PUBLIC_URL` and `PORT` as required by that host. User/device/transfer metadata, text, and file bytes are stored in MongoDB; file bytes use GridFS, which stores large files in chunks. Pair devices by signing into the same account at the public URL. The sender can go offline after upload; recipients can download while the server and MongoDB are online. MongoDB storage quotas still apply, so monitor database capacity and set transfer expiry appropriately.
 
 The browser requires a tap to receive a queued file. Automatic background download and selecting a destination folder are planned for the native app phase.
+=======
+# LocalDrop
+>>>>>>> 832837c12fe6dcf800055372d0d551f2e0256fc5
