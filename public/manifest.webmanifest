@@ -1,0 +1,17 @@
+{
+  "name": "LocalDrop · Send it over",
+  "short_name": "LocalDrop",
+  "description": "Fast, private file transfers between your phone and laptop over your local Wi-Fi.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f9f7",
+  "theme_color": "#157b59",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

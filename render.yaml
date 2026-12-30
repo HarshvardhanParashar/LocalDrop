@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: localdrop
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: Device_drop
+      - key: SESSION_SECRET
+        generateValue: true

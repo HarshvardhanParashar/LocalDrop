@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111827" />
+    <meta
+      name="description"
+      content="Fast, private file transfers between your phone and laptop over your local Wi-Fi."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="LocalDrop" />
+    <title>LocalDrop · Send it over</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <a class="brand" href="#top"
+          ><span class="brand-mark">↗</span
+          ><span>localdrop<span class="brand-dot">.</span></span></a
+        >
+        <div class="connection">
+          <span class="live-dot"></span><span id="connection-label">Private · on your Wi-Fi</span>
+        </div>
+        <div class="account-controls"><span id="user-email"></span><button id="logout" type="button">Sign out</button></div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">☾ <span>Night</span></button>
+      </header>
+      <nav class="tabs" aria-label="LocalDrop sections">
+        <span class="tab-glider" aria-hidden="true"></span>
+        <button class="tab active" data-tab="dashboard">Send <span>↗</span></button>
+        <button class="tab" data-tab="history-page">Download history <span id="nav-count" class="count">0</span></button>
+        <button class="tab" data-tab="devices-page">Devices <span id="device-count" class="count">1</span></button>
+      </nav>
+      <div id="dashboard" class="page active">
+      <section class="hero" id="top">
+        <div class="eyebrow">
+          <span class="spark">✳</span> YOUR DEVICES, CONNECTED
+        </div>
+        <h1>Send it over.<br /><span>Keep it close.</span></h1>
+        <p class="intro">
+          Move files directly nearby over Wi-Fi, or queue a delivery to a paired
+          device through your relay when it is offline.
+        </p>
+      </section>
+      <section class="transfer-grid">
+        <article class="send-card">
+          <div class="card-head">
+            <div class="card-icon">↑</div>
+            <div>
+              <h2>Send a file</h2>
+              <p>Send nearby or queue it for a paired device.</p>
+            </div>
+          </div>
+          <label class="recipient-label" for="deliver-to">SEND TO A PAIRED DEVICE <select id="deliver-to"><option value="">Only keep in local history</option></select></label>
+          <p class="delivery-help">Paired sends go to that device’s queue. Open LocalDrop there and tap <b>Receive</b>.</p>
+          <label class="dropzone" id="dropzone"
+            ><input id="picker" type="file" multiple /><span
+              class="upload-symbol"
+              >↑</span
+            ><strong>Choose files to send</strong
+            ><span class="drop-hint">or drop them here · any file type</span
+            ><span class="choose-button">Choose files</span></label
+          >
+          <div id="queue" class="queue" aria-live="polite"></div>
+          <div class="card-foot">
+            <span>Up to 8 GB per file</span><span>Direct over Wi-Fi</span>
+          </div>
+        </article>
+        <article class="receive-card">
+          <div class="receive-top">
+            <div class="card-icon pale">⇄</div>
+            <span class="device-pill"
+              ><span class="live-dot"></span> READY TO RECEIVE</span
+            >
+          </div>
+          <h2>Bring your devices together.</h2>
+          <p>
+            Send directly between nearby devices. They need to be on the same
+            network, and this laptop's LocalDrop window must stay open.
+          </p>
+          <div class="mode-label">CHOOSE YOUR CONNECTION</div>
+          <div class="connection-modes" role="group" aria-label="Connection method">
+            <button class="mode-button active" data-mode="wifi" type="button"><span>⌁</span> Same Wi-Fi</button>
+            <button class="mode-button" data-mode="hotspot" type="button"><span>◉</span> Phone hotspot</button>
+          </div>
+          <div class="mode-help" id="mode-help">Connect both devices to the same Wi-Fi, then open the phone link below.</div>
+          <div class="address-label">OPEN ON YOUR PHONE</div>
+          <a class="address" id="phone-address" href="#">Finding this laptop…</a>
+          <div class="address-options" id="address-options"></div>
+          <button id="copy-address" class="copy-button">
+            Copy phone link <span>↗</span>
+          </button>
+          <div id="copy-note" class="copy-note"></div>
+          <div class="receiver-note">
+            <span>✳</span
+            ><span
+              >Keep LocalDrop running on this laptop to send and receive.</span
+            >
+          </div>
+          <p class="firewall-note">If the phone link times out, allow Node.js through Windows Firewall on this network. Hotspot connections can be marked as public networks.</p>
+        </article>
+      </section>
+      <section class="text-card">
+        <div class="text-card-head"><div class="card-icon">Aa</div><div><h2>Send a text</h2><p>Share a message, link or note with your other device.</p></div></div>
+        <textarea id="text-input" maxlength="20000" placeholder="Type or paste text to send…" aria-label="Text to share"></textarea>
+        <div class="text-actions"><span id="text-status">Text stays in history for 2 hours.</span><button id="send-text" class="primary-button" type="button">Send text <span>↗</span></button></div>
+      </section>
+      <div class="retention-banner"><span class="retention-icon">◷</span><span><strong>History clears automatically after 2 hours.</strong> Files and shared text are then removed from this laptop.</span></div>
+      <section class="incoming-card"><div class="incoming-heading"><div><div class="eyebrow history-eyebrow">DELIVERED WHEN YOU’RE BACK ONLINE</div><h2>Waiting for this device <span id="inbox-count" class="count">0</span></h2></div></div><div id="inbox-list" class="inbox-list"><div class="empty">No queued deliveries.</div></div></section>
+      </div>
+      <section id="history-page" class="page history-page">
+        <div class="history-heading">
+          <div>
+            <div class="eyebrow history-eyebrow">YOUR LOCAL LIBRARY</div>
+            <h2>Download history <span id="count" class="count">0</span></h2>
+          </div>
+          <div class="history-tools"><label class="search-wrap" id="search-wrap"><span>⌕</span><input id="history-search" type="search" placeholder="Search history" aria-label="Search transfer history"></label><button id="search-toggle" class="refresh" aria-label="Open search">⌕</button><button id="refresh" class="refresh">↻ <span>Refresh</span></button></div>
+        </div>
+        <div id="history" class="history-list">
+          <div class="skeleton-set" aria-label="Loading transfer history"><span></span><span></span><span></span></div>
+        </div>
+        <p class="storage-note">Files and shared text are kept on this laptop for 2 hours, then deleted automatically. Copy text back to your clipboard or download files again from here.</p>
+      </section>
+      <section id="devices-page" class="page history-page">
+        <div class="history-heading"><div><div class="eyebrow history-eyebrow">YOUR PRIVATE DEVICE CIRCLE</div><h2>Paired devices <span id="paired-count" class="count">1</span></h2></div><button id="new-pair" class="primary-button" type="button">＋ Add device</button></div>
+        <p class="page-intro">Devices signed into your account appear here automatically. Sign in with the same account on your phone and laptop.</p>
+        <section class="setup-guide"><div class="guide-kicker">DEVICE SETUP · 3 STEPS</div><h3>Add your phone or laptop</h3><ol><li><strong>Open LocalDrop on the new device.</strong> Both devices need to reach this same server.</li><li><strong>Sign in with the same email and password.</strong> Create the account on the first device, then use it on the next device.</li><li><strong>That device is added automatically</strong> and appears here as “My phone” or “My laptop”.</li></ol><p>Choose the device before sending. The receiving browser shows a <b>Receive</b> button. A public HTTPS relay is needed when the devices are on different networks.</p></section>
+        <div id="devices-list" class="device-list"></div>
+        <section id="pair-panel" class="pair-panel" hidden><h3>Quick setup</h3><p>On the new device, open the login page and sign in with this same account. LocalDrop will add it to this list automatically.</p><a class="copy-button setup-link" href="/login">Open sign-in page ↗</a></section>
+          <div class="retention-banner"><span class="retention-icon">☁</span><span><strong>Remote delivery needs this server on a public HTTPS address.</strong> Sign in on both devices at that relay while they are online. A phone app will be needed for background download and choosing its save folder.</span></div>
+      </section>
+      <footer>
+        <span>LOCALDROP</span><span>Nearby transfers are direct; queued deliveries use your relay.</span
+        ><span id="device-label">Connected device</span>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

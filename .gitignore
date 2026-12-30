@@ -1,0 +1,7 @@
+.env
+node_modules/
+data/
+received/
+delivery-queue/
+.localdrop-key
+.localdrop-devices.json

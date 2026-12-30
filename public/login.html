@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f9f7" />
+    <title>Sign in · LocalDrop</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/auth.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <a class="brand" href="/"
+        ><span class="brand-mark">↗</span
+        ><span>localdrop<span class="brand-dot">.</span></span></a
+      >
+      <section class="auth-card">
+        <div class="auth-kicker">YOUR PRIVATE DEVICE SPACE</div>
+        <h1 id="heading">Welcome back.</h1>
+        <p id="subtitle">Sign in to reach your devices and transfers.</p>
+        <div id="google-signin" class="google-signin">
+          <a id="google-button" class="google-button" href="/auth/google"
+            ><span class="google-mark" aria-hidden="true">G</span>Continue with
+            Google</a
+          >
+          <p id="google-help" class="google-help" hidden>
+            Add Google OAuth credentials to the server’s .env file to enable
+            this option.
+          </p>
+          <div class="auth-divider"><span>or continue with email</span></div>
+        </div>
+        <form id="auth-form">
+          <label
+            >Email address<input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              placeholder="you@example.com" /></label
+          ><label
+            >Password<input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="8"
+              required
+              placeholder="At least 8 characters" /></label
+          ><button id="submit" class="primary-button" type="submit">
+            Sign in <span>↗</span>
+          </button>
+          <p id="status" class="status" aria-live="polite"></p>
+        </form>
+        <div class="switch-line">
+          <span id="switch-copy">New to LocalDrop?</span
+          ><button id="switch-mode" type="button">Create an account</button>
+        </div>
+      </section>
+      <p class="auth-foot">
+        Your files, devices and history stay inside your account.
+      </p>
+    </main>
+    <script src="/login.js"></script>
+  </body>
+</html>

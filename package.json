@@ -1,0 +1,18 @@
+{
+  "name": "localdrop",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Private file and text transfers between a user's devices",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.4.7",
+    "mongodb": "^7.8.0"
+  }
+}
